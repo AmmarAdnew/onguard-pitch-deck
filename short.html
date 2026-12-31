@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnGuard — EDI-Ethiopia Pitch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="short.css" />
+</head>
+<body class="dark">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="og-mark" viewBox="0 0 40 40">
+        <path d="M20 3.5L6.5 9.2v10.1c0 8.5 5.8 15.2 13.5 17.5 7.7-2.3 13.5-9 13.5-17.5V9.2L20 3.5z" fill="#0B1F30" stroke="#26B8AA" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M11.8 20c2.2-3.7 5.1-5.6 8.2-5.6s6 1.9 8.2 5.6c-2.2 3.7-5.1 5.6-8.2 5.6s-6-1.9-8.2-5.6z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round"/>
+        <circle cx="20" cy="20" r="2.6" fill="#26B8AA"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Quiet Top Bar -->
+  <header class="hud-top">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#og-mark"/></svg>
+      <span>OnGuard</span>
+    </div>
+    <div class="hud-tools">
+      <button type="button" class="tool-btn" id="btnEdit" title="Edit team & ask (E, Esc to finish)">Edit</button>
+      <button type="button" class="tool-btn" id="btnNotes" title="Speaker notes & timer (N)">Notes</button>
+      <button type="button" class="tool-btn" id="btnPrint" title="Save 16:9 PDF (P)">PDF</button>
+      <button type="button" class="tool-btn" id="btnFull" title="Fullscreen (F)">Full</button>
+    </div>
+  </header>
+
+  <main class="deck">
+
+    <!-- 01 · COVER -->
+    <section class="slide theme-obsidian is-active" data-slide="1">
+      <canvas class="cover-canvas" id="coverCanvas" aria-hidden="true"></canvas>
+      <div class="inner">
+        <div class="cover-wrap">
+          <div class="eyebrow r r1">EDI-Ethiopia · 2026 Pitch</div>
+          <h1 class="display r r2">
+            Stop silent breaches<br />and <span class="accent">payment scams.</span>
+          </h1>
+          <p class="sub r r3">
+            Automated website monitoring, email-spoofing protection, and July 2027 compliance readiness — alerted on Telegram, paid in Birr.
+          </p>
+          <div class="r r4">
+            <button type="button" class="cta" data-jump="2">
+              Begin Pitch
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="cover-meta r r4">
+            <span><strong>OnGuard Cybersecurity Technologies</strong></span>
+            <span>Addis Ababa, Ethiopia</span>
+            <span>Stage: Prototype Complete · Pre-Pilot</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · THE REAL PROBLEM -->
+    <section class="slide theme-light" data-slide="2">
+      <div class="inner">
+        <div class="eyebrow r r1">The Problem</div>
+        <h2 class="headline is-wide r r2">Ethiopian businesses aren’t hit by Hollywood hackers.</h2>
+
+        <div class="problem-cols r r3">
+          <div>
+            <div class="pcol-num">01</div>
+            <h3 class="pcol-title">Fake Payment Scams</h3>
+            <p class="pcol-desc">Without DMARC or domain checks, fraudsters spoof business emails and mimic websites to redirect guest and buyer payments.</p>
+          </div>
+          <div>
+            <div class="pcol-num">02</div>
+            <h3 class="pcol-title">Silent Exposure</h3>
+            <p class="pcol-desc">Expired SSL, exposed <code>/admin</code> pages, and outdated servers sit open for weeks until downtime or theft hits revenue.</p>
+          </div>
+          <div>
+            <div class="pcol-num">03</div>
+            <h3 class="pcol-title">Out of Reach</h3>
+            <p class="pcol-desc">Security talent is scarce (flagged by NBE’s 2026–2030 strategy), and global tools bill in USD for teams most SMEs don’t have.</p>
+          </div>
+        </div>
+
+        <div class="night-strip r r4">
+          <div class="night-clock" id="nightClock">02:00</div>
+          <input type="range" min="0" max="23" value="2" id="nightSlider" class="night-slider" aria-label="Time of day" />
+          <div class="night-status">
+            <div class="night-status-main" id="nightMain">Office closed · OnGuard still watching</div>
+            <div class="night-status-sub" id="nightSub">Booking site, mail &amp; brand remain exposed 24/7</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · WHY NOW -->
+    <section class="slide theme-navy" data-slide="3">
+      <div class="inner">
+        <div class="why-grid">
+          <div>
+            <div class="eyebrow r r1">Why Now</div>
+            <div class="giant-count r r2" id="daysLeft">—</div>
+            <div class="giant-cap r r3">days until full enforcement</div>
+            <div class="giant-sub r r3">July 21, 2027 · Proc. No. 1426/2026</div>
+          </div>
+
+          <div class="laws r r3">
+            <div class="law">
+              <div class="law-code">PROC. NO. 1426 / 2026 · INSA</div>
+              <h3 class="law-title">48-hour incident reporting</h3>
+              <p class="law-desc">Covers <strong>12 critical sectors</strong> including finance, health, education, and trade. Missing incident reports carries fines of <strong>1.5M–2M ETB</strong>. Providers must hold INSA licenses.</p>
+            </div>
+            <div class="law">
+              <div class="law-code">PDPP NO. 1321 / 2024 · ECA</div>
+              <h3 class="law-title">72-hour breach notice &amp; data residency</h3>
+              <p class="law-desc">Ethiopian personal data stays local, with penalties up to <strong>4% of annual turnover</strong> for serious non-compliance or concealed breaches.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · WHERE ONGUARD STANDS OUT -->
+    <section class="slide theme-light" data-slide="4">
+      <div class="inner">
+        <div class="eyebrow r r1">The Standout Pivot</div>
+        <h2 class="headline is-wide r r2">Not another 24/7 SOC promise. Three jobs done reliably.</h2>
+
+        <div class="pillars r r3">
+          <div class="pillar">
+            <div>
+              <div class="pillar-tag">01 · Watch</div>
+              <h3 class="pillar-title">External Exposure</h3>
+              <p class="pillar-desc">Continuous, non-intrusive checks on uptime, SSL expiry, security headers, exposed <code>/admin</code> paths, and risky open ports.</p>
+            </div>
+            <div class="pillar-foot">Zero agents · Zero downtime risk</div>
+          </div>
+
+          <div class="pillar is-hero">
+            <div>
+              <div class="pillar-tag">02 · Where We Stand Out</div>
+              <h3 class="pillar-title">Anti-Spoofing &amp; Lookalike Defense</h3>
+              <p class="pillar-desc">Stops the #1 real fraud hitting Ethiopian SMEs: missing SPF/DKIM/DMARC email protection and lookalike phishing domains impersonating your brand.</p>
+            </div>
+            <div class="pillar-foot">Kills fake payment-change scams</div>
+          </div>
+
+          <div class="pillar">
+            <div>
+              <div class="pillar-tag">03 · Prove</div>
+              <h3 class="pillar-title">Compliance Evidence</h3>
+              <p class="pillar-desc">Plain-language EN / አማርኛ alerts and timestamped monthly PDF reports structured around 48h CERT and 72h ECA windows.</p>
+            </div>
+            <div class="pillar-foot">Paid in ETB · Telebirr &amp; Chapa</div>
+          </div>
+        </div>
+
+        <div class="pivot-note r r4">
+          <span><strong>First customers:</strong> Hotels, e-commerce, and private SMEs — before expanding to licensed critical sectors.</span>
+          <span class="mono" style="color: var(--teal-700);">vs. Cloudflare/UptimeRobot: local anti-scam + ETB + አማርኛ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · PRODUCT EXPERIENCE -->
+    <section class="slide theme-slate" data-slide="5">
+      <div class="inner">
+        <div class="exp-head">
+          <div>
+            <div class="eyebrow r r1">Product Experience</div>
+            <h2 class="headline r r2">Owners check Telegram, not dashboards.</h2>
+          </div>
+          <div class="seg r r2" role="group" aria-label="Alert language">
+            <button type="button" class="is-active" data-lang="en">English</button>
+            <button type="button" data-lang="am">አማርኛ</button>
+          </div>
+        </div>
+
+        <div class="exp-grid r r3">
+          <div class="tg-card">
+            <div class="tg-top">
+              <span>OnGuard Watch Bot · Telegram</span>
+              <span id="tgMeta">HIGH SEVERITY · SPOOFING + EXPOSURE</span>
+            </div>
+            <div class="tg-msg" id="tgMsg">
+              <div class="tg-msg-title" id="tgTitle"></div>
+              <div id="tgBody"></div>
+              <div class="tg-msg-action" id="tgAction"></div>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:10.5px;color:rgba(232,239,245,0.58);">
+              Plain-language action · Email &amp; SMS escalation optional · Simulated preview
+            </div>
+          </div>
+
+          <div class="report-card">
+            <div>
+              <div class="mono" style="font-size:10.5px;color:var(--teal-700);letter-spacing:0.08em;">MONTHLY RISK REPORT · PDF READY</div>
+              <div class="report-score-row">
+                <div class="ring"><div class="ring-in">87</div></div>
+                <div>
+                  <div style="font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--navy-900);">Abyssinia Grand Hotel</div>
+                  <div style="font-size:12.5px;color:var(--ink-600);">4 assets · 99.6% uptime · Demo sample</div>
+                </div>
+              </div>
+              <div class="report-lines">
+                <div class="report-line"><span>Website &amp; SSL</span><strong>96% Healthy</strong></div>
+                <div class="report-line"><span>Admin Exposure</span><strong style="color:#a15d07;">1 Path Flagged</strong></div>
+                <div class="report-line"><span>Email Spoofing (DMARC)</span><strong style="color:#a15d07;">Action Needed</strong></div>
+                <div class="report-line"><span>Incident Log Export</span><strong>48h / 72h Ready</strong></div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--ink-400);margin-top:16px;">Proves value every month — even with zero breaches.</div>
+          </div>
+        </div>
+
+        <div class="proto-links r r4">
+          <span>Interactive prototypes live today (10 customer views + 8 analyst views, simulated data)</span>
+          <div style="display:flex;gap:16px;">
+            <a href="https://onguard-gold.vercel.app/" target="_blank" rel="noopener">onguard-gold.vercel.app ↗</a>
+            <a href="https://onguard-platform.vercel.app/" target="_blank" rel="noopener">onguard-platform.vercel.app ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · WHY IT'S RELIABLE -->
+    <section class="slide theme-navy" data-slide="6">
+      <div class="inner">
+        <div class="eyebrow r r1">Built To Be Reliable</div>
+        <h2 class="headline is-wide r r2">Four choices that keep the business legal, lean, and trusted.</h2>
+
+        <div class="trust-grid r r3">
+          <div class="trust-item">
+            <div class="trust-k">01 · Regulatory Safety</div>
+            <h3 class="trust-t">Legal on Day One</h3>
+            <p class="trust-d">Phase 1 runs non-intrusive checks for non-critical SMEs. Formal audits are partnered with INSA-licensed firms while we pursue our own Proc. 1426 license.</p>
+          </div>
+          <div class="trust-item">
+            <div class="trust-k">02 · Sustainable Margins</div>
+            <h3 class="trust-t">Automation First, No Payroll Trap</h3>
+            <p class="trust-d">Software watches 24/7; analysts triage during business hours. True 24/7 incident response is sold strictly as a paid Enterprise retainer.</p>
+          </div>
+          <div class="trust-item">
+            <div class="trust-k">03 · Security Architecture</div>
+            <h3 class="trust-t">Zero Client Secrets Stored</h3>
+            <p class="trust-d">Signed permission plus DNS TXT ownership verification before any scan. Read-only external posture data only — no passwords or server keys in Phase 1.</p>
+          </div>
+          <div class="trust-item">
+            <div class="trust-k">04 · Distribution Engine</div>
+            <h3 class="trust-t">Agencies &amp; Hosting Partners</h3>
+            <p class="trust-d">Instead of slow 1-by-1 sales, Addis web agencies and hosting firms bundle OnGuard across 20–100 client domains at once.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · MODEL & 90-DAY PLAN -->
+    <section class="slide theme-light" data-slide="7">
+      <div class="inner">
+        <div class="biz-top">
+          <div>
+            <div class="eyebrow r r1">Business Model &amp; Roadmap</div>
+            <h2 class="headline r r2">Simple ETB tiers. Clear 90-day pilot.</h2>
+          </div>
+          <div class="seg r r2" role="group" aria-label="Billing cycle">
+            <button type="button" class="is-active" data-bill="monthly">Monthly</button>
+            <button type="button" data-bill="annual">Annual −15%</button>
+          </div>
+        </div>
+
+        <div class="tiers r r3">
+          <div class="tier">
+            <div class="tier-k">Essential · 3 Assets</div>
+            <div class="tier-price"><span data-mo="4500">4,500</span> <small>ETB/mo</small></div>
+            <p class="tier-desc">External posture, SPF/DMARC checks, EN/አማርኛ Telegram alerts &amp; monthly PDF.</p>
+          </div>
+          <div class="tier is-main">
+            <div class="tier-k">Professional · 10 Assets (Wedge)</div>
+            <div class="tier-price"><span data-mo="12000">12,000</span> <small>ETB/mo</small></div>
+            <p class="tier-desc">Adds lookalike-domain watch, SMS escalation, 48h/72h logs &amp; analyst review.</p>
+          </div>
+          <div class="tier">
+            <div class="tier-k">Enterprise · Phase 2–3</div>
+            <div class="tier-price">Custom <small>retainer</small></div>
+            <p class="tier-desc">Dedicated SLA, incident retainer, multi-site coverage &amp; INSA-partnered audits.</p>
+          </div>
+        </div>
+
+        <div class="sprint-bar r r4">
+          <div>
+            <div class="sp-k">TODAY</div>
+            <div class="sp-t">UI Prototypes Live</div>
+            <div class="sp-d">Pre-revenue, pre-pilot. Zero fake metrics.</div>
+          </div>
+          <div>
+            <div class="sp-k">DAYS 1–30</div>
+            <div class="sp-t">Discover &amp; Fix</div>
+            <div class="sp-d">15–20 interviews, lock ETB pricing, fix routing &amp; legal pages.</div>
+          </div>
+          <div>
+            <div class="sp-k">DAYS 31–60</div>
+            <div class="sp-t">Real Engine MVP</div>
+            <div class="sp-d">Live scanner, spoof/DMARC checks, DNS proof &amp; Telebirr sandbox.</div>
+          </div>
+          <div>
+            <div class="sp-k">DAYS 61–90</div>
+            <div class="sp-t">5 Paying Pilots</div>
+            <div class="sp-d">Convert first hotel, clinic &amp; e-commerce partners.</div>
+          </div>
+        </div>
+
+        <div class="draft-foot r r4">
+          *Draft pricing pending Day 1–30 pilot validation · Local rails: Telebirr, Chapa, Bank Transfer · <a href="full.html" style="color:var(--teal-700);text-decoration:underline;">Open 15-slide appendix ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · THE ASK & CLOSING -->
+    <section class="slide theme-obsidian" data-slide="8">
+      <div class="inner">
+        <div class="ask-layout">
+          <div>
+            <div class="eyebrow r r1">Partner With Us · EDI-Ethiopia</div>
+            <h2 class="display r r2" style="font-size: clamp(2.2rem, 4.2vw, 3.85rem);">
+              Keep Ethiopian businesses online — and <span class="accent">trusted.</span>
+            </h2>
+
+            <div class="ask-items r r3">
+              <div class="ask-row"><span class="ask-n">01</span><div><strong>Incubation &amp; BDS</strong><span>pricing &amp; governance</span></div></div>
+              <div class="ask-row"><span class="ask-n">02</span><div><strong>INSA Guidance</strong><span>Proc. 1426 licensing path</span></div></div>
+              <div class="ask-row"><span class="ask-n">03</span><div><strong>5 Pilot Doors</strong><span>hotels, clinics &amp; e-commerce</span></div></div>
+              <div class="ask-row"><span class="ask-n">04</span><div><strong>Seed Support</strong><span>90-day backend &amp; pilots</span></div></div>
+            </div>
+          </div>
+
+          <div class="ask-box r r4">
+            <div class="mono" style="font-size:10.5px;color:var(--teal-300);letter-spacing:0.1em;text-transform:uppercase;">Target Seed Ask (press E to edit)</div>
+            <div class="ask-amt editable" data-edit="ask-amount">[Insert Amount] ETB</div>
+
+            <div class="alloc" aria-label="Allocation"><i></i><i></i><i></i><i></i></div>
+            <div class="alloc-text">
+              40% Engine, anti-spoof &amp; local hosting<br />
+              25% INSA licensing &amp; compliance prep<br />
+              20% Pilot GTM &amp; agency partnerships<br />
+              15% Legal, liability &amp; ops buffer
+            </div>
+
+            <div class="close-meta">
+              <strong style="color:#fff;">Team:</strong> <span class="editable" data-edit="team">[Add Founder Names &amp; Roles]</span><br />
+              <span class="editable" data-edit="contact">hello@onguard.example · +251 XX XXX XXXX</span><br />
+              <a href="https://onguard-gold.vercel.app/" target="_blank" rel="noopener">onguard-gold.vercel.app</a> ·
+              <a href="https://onguard-platform.vercel.app/" target="_blank" rel="noopener">onguard-platform.vercel.app</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quiet Bottom Navigation -->
+  <footer class="hud-bot">
+    <span class="counter" id="counter">01 / 08</span>
+    <div class="dots" id="dots" aria-label="Slide progress"></div>
+    <div class="arrows">
+      <button type="button" class="arrow-btn" id="btnPrev" aria-label="Previous slide">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3.5L5.5 8l4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="arrow-btn" id="btnNext" aria-label="Next slide">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5L10.5 8 6 12.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <div class="progress-line" id="progressLine" aria-hidden="true"></div>
+
+  <!-- Speaker Notes & 6-Min Timer (N key) -->
+  <aside class="notes" id="notesDrawer" aria-hidden="true">
+    <div class="notes-head">
+      <div>
+        <div class="mono" style="font-size:10px;color:var(--teal-300);text-transform:uppercase;letter-spacing:0.08em;">Speaker Notes</div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:15px;" id="notesTitle">01 · Cover</div>
+      </div>
+      <button type="button" class="tool-btn" id="notesClose" style="border:1px solid rgba(255,255,255,0.2);">Close</button>
+    </div>
+    <div class="timer-row">
+      <div>
+        <div class="mono" style="font-size:9.5px;color:rgba(232,239,245,0.6);text-transform:uppercase;">6-Min Target</div>
+        <div class="timer-val" id="timerVal">06:00</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="cta" id="timerToggle" style="height:30px;padding:0 12px;font-size:11.5px;">Start</button>
+        <button type="button" class="tool-btn" id="timerReset" style="border:1px solid rgba(255,255,255,0.2);height:30px;">Reset</button>
+      </div>
+    </div>
+    <p class="notes-script" id="notesScript"></p>
+  </aside>
+
+  <script src="short.js"></script>
+</body>
+</html>

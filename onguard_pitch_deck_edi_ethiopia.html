@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnGuard — EDI-Ethiopia Pitch Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       OnGuard Cybersecurity Technologies — Exact Live-App Brand Palette
+       Navy #102C43 / #0A1F30 · Teal #087E8B · Cyan #6FD0DA · Canvas #F3F7FA
+       ========================================================================== */
+    :root {
+      --navy: #102C43;
+      --navy-deep: #0A1F30;
+      --navy-side: #0B2133;
+      --navy-mid: #163A57;
+      --ink: #183247;
+
+      --teal: #087E8B;
+      --teal-hover: #066A75;
+      --teal-soft: #DDF3F5;
+      --teal-pale: #F0F9FA;
+      --cyan: #6FD0DA;
+
+      --canvas: #F3F7FA;
+      --card: #FFFFFF;
+      --border: #DCE6ED;
+      --border-soft: #E2EAF0;
+      --muted: #586C7E;
+      --muted-dark: #A9C3D6;
+
+      /* Exact Platform Semantic Severity Colors */
+      --crit: #B4232F;
+      --crit-bg: #FBEAEC;
+      --high: #C2410C;
+      --high-bg: #FDF0E6;
+      --med: #9A6A0C;
+      --med-bg: #FBF3DB;
+      --low: #0F766E;
+      --ok: #2E9E74;
+      --low-bg: #E1F3F1;
+      --ok-bg: #E3F3EC;
+      --info: #57677A;
+      --info-bg: #EDF2F6;
+
+      --sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-pill: 999px;
+      --px: clamp(24px, 5vw, 72px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--navy-deep);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: none; padding: 0; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       Header & Footer HUD (auto-adapts to dark vs light slides)
+       ========================================================================== */
+    .hud-top, .hud-bot {
+      position: fixed;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--px);
+      pointer-events: none;
+    }
+    .hud-top { top: 0; height: 54px; }
+    .hud-bot { bottom: 0; height: 52px; }
+    .hud-top > *, .hud-bot > * { pointer-events: auto; }
+
+    body.hud-dark .hud-top, body.hud-dark .hud-bot { color: var(--muted-dark); }
+    body.hud-light .hud-top, body.hud-light .hud-bot { color: var(--muted); }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: -0.02em;
+    }
+    body.hud-dark .brand { color: #FFFFFF; }
+    body.hud-light .brand { color: var(--navy); }
+    .brand svg { width: 24px; height: 24px; }
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding-left: 10px;
+      border-left: 1px solid currentColor;
+      opacity: 0.65;
+    }
+
+    .hud-right { display: inline-flex; align-items: center; gap: 8px; }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid currentColor;
+    }
+    body.hud-dark .timer-pill { background: rgba(16, 44, 67, 0.72); border-color: rgba(169, 195, 214, 0.25); color: #fff; }
+    body.hud-light .timer-pill { background: #fff; border-color: var(--border); color: var(--navy); }
+    .timer-pill.is-hidden { display: none; }
+    .timer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+    .timer-dot.is-run { background: var(--ok); animation: pulse 1.8s ease-in-out infinite; }
+    .timer-dot.is-warn { background: var(--crit); }
+    .timer-pill button { font-size: 10.5px; font-weight: 600; color: var(--teal); padding: 2px 4px; }
+    body.hud-dark .timer-pill button { color: var(--cyan); }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .hud-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: var(--r-pill);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      transition: background 140ms var(--ease), transform 110ms var(--ease);
+    }
+    body.hud-dark .hud-btn { color: rgba(255, 255, 255, 0.85); border-color: rgba(169, 195, 214, 0.2); }
+    body.hud-dark .hud-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    body.hud-light .hud-btn { color: var(--navy); border-color: var(--border); background: #fff; }
+    body.hud-light .hud-btn:hover { background: var(--teal-pale); border-color: var(--teal); }
+    .hud-btn:active { transform: scale(0.96); }
+
+    .nav-group { display: inline-flex; align-items: center; gap: 6px; }
+    .nav-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: background 140ms var(--ease), transform 110ms var(--ease);
+    }
+    body.hud-dark .nav-btn.prev { color: #fff; border-color: rgba(169, 195, 214, 0.28); }
+    body.hud-light .nav-btn.prev { color: var(--navy); border-color: var(--border); background: #fff; }
+    .nav-btn.next { background: var(--teal); color: #fff; }
+    .nav-btn.next:hover { background: var(--teal-hover); }
+    .nav-btn:disabled { opacity: 0.3; cursor: default; }
+    .nav-btn:active:not(:disabled) { transform: scale(0.96); }
+
+    .progress-wrap {
+      flex: 1;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      border-radius: var(--r-pill);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    body.hud-dark .progress-track { background: rgba(255, 255, 255, 0.14); }
+    body.hud-light .progress-track { background: var(--border); }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width 260ms var(--ease);
+    }
+    body.hud-dark .progress-fill { background: var(--cyan); }
+    .counter {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    body.hud-dark .counter { color: #fff; }
+    body.hud-light .counter { color: var(--navy); }
+
+    /* ==========================================================================
+       Deck & Slides
+       ========================================================================== */
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px var(--px) 58px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(20px, 0, 0);
+      transition: opacity 320ms var(--ease), transform 380ms var(--ease), visibility 0ms linear 320ms;
+      overflow: hidden;
+    }
+    .slide[data-dir="prev"] { transform: translate3d(-20px, 0, 0); }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 320ms var(--ease), transform 380ms var(--ease), visibility 0ms linear 0ms;
+      z-index: 2;
+    }
+
+    .s-dark {
+      background:
+        radial-gradient(ellipse 65% 55% at 88% 12%, rgba(8, 126, 139, 0.22) 0%, transparent 62%),
+        linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 65%, var(--navy-mid) 100%);
+      color: #F3F7FA;
+    }
+    .s-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(169, 195, 214, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(169, 195, 214, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+    .s-light {
+      background: var(--canvas);
+      color: var(--ink);
+    }
+
+    .inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .s-dark .eyebrow { color: var(--cyan); }
+    .s-light .eyebrow { color: var(--teal); }
+    .eyebrow::before { content: ''; width: 16px; height: 2px; background: currentColor; border-radius: 2px; }
+
+    h1, h2, h3, p { margin: 0; }
+    .h-hero {
+      font-size: clamp(2.8rem, 5.2vw, 4.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+    }
+    .h-slide {
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.032em;
+      line-height: 1.08;
+    }
+    .s-dark .h-slide, .s-dark .h-hero { color: #fff; }
+    .s-light .h-slide { color: var(--navy); }
+    .hl { color: var(--teal); }
+    .s-dark .hl { color: var(--cyan); }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: clamp(16px, 2.4vh, 24px);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-teal-l { background: var(--teal-soft); color: var(--teal-hover); border: 1px solid rgba(8, 126, 139, 0.25); }
+    .pill-teal-d { background: rgba(111, 208, 218, 0.14); color: var(--cyan); border: 1px solid rgba(111, 208, 218, 0.3); }
+    .pill-crit { background: var(--crit-bg); color: var(--crit); }
+    .pill-high { background: var(--high-bg); color: var(--high); }
+    .pill-med { background: var(--med-bg); color: var(--med); }
+    .pill-ok { background: var(--ok-bg); color: var(--low); }
+    .pill-info { background: var(--info-bg); color: var(--info); }
+
+    .card-l {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px;
+    }
+    .card-d {
+      background: rgba(11, 33, 51, 0.72);
+      border: 1px solid rgba(169, 195, 214, 0.18);
+      border-radius: var(--r-lg);
+      padding: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: var(--r-sm);
+      background: var(--teal);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      transition: background 140ms var(--ease), transform 110ms var(--ease);
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--r-pill);
+      background: #E2EAF0;
+      border: 1px solid var(--border);
+    }
+    .seg button {
+      height: 28px;
+      padding: 0 13px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .seg button.active { background: var(--navy); color: #fff; }
+
+    /* ==========================================================================
+       SLIDE 01 — Cover
+       ========================================================================== */
+    .cover-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: rgba(8, 126, 139, 0.18);
+      border: 1px solid rgba(111, 208, 218, 0.35);
+      color: var(--cyan);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .cover-logo-row { display: inline-flex; align-items: center; gap: 16px; }
+    .cover-logo-row svg { width: 58px; height: 58px; }
+    .cover-sub {
+      font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+      font-weight: 500;
+      color: #DCEAF4;
+      max-width: 680px;
+      line-height: 1.4;
+    }
+    .cover-tagline {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .cover-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--r-md);
+      background: rgba(11, 33, 51, 0.85);
+      border: 1px solid rgba(169, 195, 214, 0.24);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #fff;
+      transition: border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .link-chip:hover { border-color: var(--cyan); color: var(--cyan); }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+    .cover-foot { font-family: var(--mono); font-size: 11.5px; color: var(--muted-dark); margin-top: 8px; }
+
+    /* ==========================================================================
+       SLIDE 02 — Problem + 24h Clock Widget
+       ========================================================================== */
+    .prob-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .stat-num {
+      font-family: var(--mono);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+    .stat-num.is-teal { color: var(--teal); }
+    .stat-num.is-crit { color: var(--crit); }
+    .stat-title { font-size: 15.5px; font-weight: 700; color: var(--navy); margin: 8px 0 5px; }
+    .stat-desc { font-size: 12.8px; line-height: 1.48; color: var(--muted); }
+    .stat-src { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-soft); font-family: var(--mono); font-size: 9.8px; color: var(--info); }
+
+    .clock-bar {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 16px 22px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 22px;
+      align-items: center;
+    }
+    .clock-time { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--cyan); min-width: 96px; }
+    .clock-slider { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    .clock-state { text-align: right; min-width: 270px; }
+    .clock-state strong { display: block; font-size: 13.5px; color: #fff; }
+    .clock-state span { font-size: 11.5px; color: var(--muted-dark); }
+
+    .punch-strip {
+      margin-top: 14px;
+      padding: 12px 18px;
+      background: var(--teal-pale);
+      border: 1px solid var(--teal-soft);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      font-size: 13.5px;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       SLIDE 03 — Why Now
+       ========================================================================== */
+    .why-hero {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .deadline-card {
+      background: rgba(8, 126, 139, 0.14);
+      border: 1px solid rgba(111, 208, 218, 0.34);
+      border-radius: var(--r-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .deadline-num {
+      font-family: var(--mono);
+      font-size: clamp(3.6rem, 6.2vw, 5.2rem);
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+    .why-stack { display: flex; flex-direction: column; gap: 14px; }
+    .why-row { padding: 18px 20px; border-left: 3px solid var(--cyan); }
+    .why-row.is-b { border-left-color: var(--ok); }
+    .why-row.is-c { border-left-color: #9BC5E2; }
+    .why-k { font-family: var(--mono); font-size: 10px; letter-spacing: 0.09em; color: var(--cyan); margin-bottom: 5px; }
+    .why-row.is-b .why-k { color: #7EE2B8; }
+    .why-row.is-c .why-k { color: #B9D7EC; }
+    .why-t { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .why-d { font-size: 13px; line-height: 1.48; color: #C9DCE9; }
+
+    /* ==========================================================================
+       SLIDE 04 — Solution + Authentic Platform Live Simulator
+       ========================================================================== */
+    .sol-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .sol-list { display: flex; flex-direction: column; gap: 11px; }
+    .sol-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 13px 15px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .sol-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--r-sm);
+      background: var(--teal-pale);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .sol-item h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .sol-item p { font-size: 12px; color: var(--muted); line-height: 1.42; }
+
+    .console-mock {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 34px -20px rgba(16, 44, 67, 0.25);
+    }
+    .console-head {
+      background: var(--navy-side);
+      color: #fff;
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .console-body { padding: 14px 16px; background: var(--canvas); display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .score-pair { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 12px; }
+    .mini-card { background: #fff; border: 1px solid var(--border-soft); border-radius: var(--r-md); padding: 12px 14px; }
+    .donut-wrap { display: flex; align-items: center; gap: 14px; }
+    .donut {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: conic-gradient(var(--teal) 0% 87%, var(--border-soft) 87% 100%);
+    }
+    .donut-in {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .donut-in strong { font-family: var(--mono); font-size: 19px; color: var(--navy); }
+    .donut-in small { font-size: 9px; color: var(--muted); font-weight: 600; }
+    .deducts { font-family: var(--mono); font-size: 10.5px; color: var(--muted); line-height: 1.55; margin-top: 3px; }
+    .deducts b { color: var(--crit); }
+
+    .feed { display: flex; flex-direction: column; gap: 8px; }
+    .alert-row {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--high);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: 9px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.8px;
+      animation: fadeSlide 260ms var(--ease);
+    }
+    .alert-row strong { color: var(--navy); display: block; margin-bottom: 1px; }
+    .alert-row small { color: var(--muted); font-family: var(--mono); font-size: 10px; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==========================================================================
+       SLIDE 05 — Dual Live Prototypes
+       ========================================================================== */
+    .proto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .proto-card h3 { font-size: 18px; font-weight: 800; color: #fff; margin: 6px 0 3px; }
+    .proto-url { font-family: var(--mono); font-size: 11.5px; color: var(--cyan); }
+    .proto-items { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12.8px; color: #D4E4EF; }
+    .proto-items li { padding-left: 16px; position: relative; line-height: 1.42; }
+    .proto-items li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); position: absolute; left: 0; top: 6px; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .kbox {
+      background: rgba(11, 33, 51, 0.72);
+      border: 1px solid rgba(169, 195, 214, 0.16);
+      border-radius: var(--r-md);
+      padding: 11px 12px;
+      text-align: center;
+    }
+    .kbox strong { font-family: var(--mono); font-size: 19px; color: #fff; display: block; }
+    .kbox span { font-size: 10.5px; color: var(--muted-dark); }
+    .tech-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--r-sm);
+      background: rgba(251, 243, 219, 0.12);
+      border: 1px solid rgba(251, 243, 219, 0.28);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #FBE6A2;
+    }
+
+    /* ==========================================================================
+       SLIDE 06 — How It Works + Interactive Checks
+       ========================================================================== */
+    .steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+    .step-num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+    .step-t { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .step-d { font-size: 13px; color: var(--muted); line-height: 1.48; }
+
+    .cfg-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .chk-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chk-pill {
+      padding: 6px 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--canvas);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 140ms var(--ease);
+    }
+    .chk-pill.on { background: var(--teal-soft); border-color: var(--teal); color: var(--teal-hover); }
+
+    .local-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .local-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+    }
+    .local-box strong { display: block; font-size: 13.5px; color: var(--cyan); margin-bottom: 2px; }
+    .local-box span { font-size: 12px; color: #C9DCE9; }
+
+    /* ==========================================================================
+       SLIDE 07 — Target Market
+       ========================================================================== */
+    .mkt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .mkt-card.is-p1 {
+      background: rgba(8, 126, 139, 0.16);
+      border: 1.5px solid var(--cyan);
+    }
+    .mkt-card h3 { font-size: 22px; font-weight: 800; color: #fff; margin: 12px 0 14px; }
+    .mkt-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; color: #E4F0F7; }
+    .mkt-ul li { padding-left: 18px; position: relative; }
+    .mkt-ul li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); position: absolute; left: 0; top: 7px; }
+    .mkt-card:not(.is-p1) .mkt-ul li::before { background: var(--ok); }
+    .mkt-why { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(169, 195, 214, 0.2); font-size: 12.8px; color: #B9D4E6; line-height: 1.48; }
+
+    /* ==========================================================================
+       SLIDE 08 — Pricing Tiers (Exact Live Site Tiers)
+       ========================================================================== */
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tier {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier.is-pro {
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--teal);
+      box-shadow: 0 16px 36px -22px rgba(8, 126, 139, 0.45);
+    }
+    .tier-top { display: flex; justify-content: space-between; align-items: center; }
+    .tier-name { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .tier.is-pro .tier-name { color: #fff; }
+    .tier-price { font-family: var(--mono); font-size: clamp(1.65rem, 2.5vw, 2.15rem); font-weight: 700; color: var(--navy); margin: 10px 0 2px; }
+    .tier.is-pro .tier-price { color: var(--cyan); }
+    .tier-price small { font-size: 12px; font-weight: 500; opacity: 0.7; color: inherit; }
+    .tier-cap { font-family: var(--mono); font-size: 11px; color: var(--teal); font-weight: 600; margin-bottom: 12px; }
+    .tier.is-pro .tier-cap { color: #9FE5EC; }
+    .tier-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.8px; color: var(--muted); }
+    .tier.is-pro .tier-list { color: #DCEAF4; }
+    .tier-list li::before { content: '✓ '; color: var(--ok); font-weight: 700; }
+    .tier.is-pro .tier-list li::before { color: var(--cyan); }
+    .tier-foot {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--info);
+    }
+    .tier.is-pro .tier-foot { border-top-color: rgba(169, 195, 214, 0.2); color: var(--muted-dark); }
+
+    .price-meta {
+      margin-top: 14px;
+      background: var(--navy-deep);
+      color: #DCEAF4;
+      border-radius: var(--r-md);
+      padding: 11px 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.2px;
+    }
+
+    /* ==========================================================================
+       SLIDE 09 — Cost Breakdown & Unit Economics (NEW CENTERPIECE)
+       ========================================================================== */
+    .cost-top {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .cost-bar {
+      display: flex;
+      height: 11px;
+      border-radius: var(--r-pill);
+      overflow: hidden;
+      gap: 2px;
+      margin: 10px 0 12px;
+    }
+    .c-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .c-table td, .c-table th { padding: 5.5px 4px; border-bottom: 1px solid var(--border-soft); text-align: left; }
+    .c-table tr:last-child td { border-bottom: none; font-weight: 800; color: var(--navy); padding-top: 7px; }
+    .c-table th { font-family: var(--mono); font-size: 9.8px; text-transform: uppercase; color: var(--info); }
+    .c-table td.num, .c-table th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+
+    .be-panel {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 15px 20px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .be-sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .be-s label { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--muted-dark); margin-bottom: 5px; }
+    .be-s label strong { color: #fff; }
+    .be-s input { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    .be-outs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .be-out-k { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; color: var(--muted-dark); }
+    .be-out-v { font-family: var(--mono); font-size: 16px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .be-out-v.cyan { color: var(--cyan); }
+    .be-out-v.ok { color: #7EE2B8; }
+    .be-out-v.warn { color: #F9C770; }
+    .cost-note { margin-top: 8px; font-family: var(--mono); font-size: 10px; color: var(--info); }
+
+    /* ==========================================================================
+       SLIDE 10 — Traction & 90-Day Roadmap
+       ========================================================================== */
+    .road-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .road-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .road-card.is-done { background: rgba(46, 158, 116, 0.14); border-color: rgba(46, 158, 116, 0.48); }
+    .road-card.is-now { border-color: var(--cyan); }
+    .road-k { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+    .road-card.is-done .road-k { color: #7EE2B8; }
+    .road-t { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .road-d { font-size: 13px; line-height: 1.5; color: #D1E1EC; }
+    .road-bar { margin-top: 18px; height: 5px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .road-bar i { display: block; height: 100%; background: var(--cyan); }
+    .road-card.is-done .road-bar i { background: var(--ok); }
+
+    /* ==========================================================================
+       SLIDE 11 — Team
+       ========================================================================== */
+    .team-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px; }
+    .team-quote { text-align: center; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 700; color: var(--navy); margin: 14px 0 18px; }
+    .gap-box {
+      background: var(--navy);
+      color: #DCEAF4;
+      border-radius: var(--r-lg);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* ==========================================================================
+       SLIDE 12 — Ask & Closing
+       ========================================================================== */
+    .ask-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 22px; align-items: stretch; }
+    .ask-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ask-card { display: flex; gap: 12px; align-items: flex-start; padding: 16px; }
+    .ask-n {
+      width: 34px; height: 34px; border-radius: var(--r-sm);
+      background: rgba(111, 208, 218, 0.16); color: var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-weight: 700; font-size: 12px; flex-shrink: 0;
+    }
+    .ask-card h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+    .ask-card p { font-size: 12.2px; color: #C7DBE9; line-height: 1.44; }
+    .ask-fund-bar { display: flex; height: 11px; border-radius: var(--r-pill); overflow: hidden; gap: 2px; margin: 12px 0 14px; }
+    .ask-legend { display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: #DCEAF4; }
+    .ask-legend div { display: flex; justify-content: space-between; }
+    .close-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(169, 195, 214, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted-dark);
+    }
+    .close-foot a { color: var(--cyan); }
+
+    /* ==========================================================================
+       Overview Modal (G)
+       ========================================================================== */
+    .ov-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(10, 31, 48, 0.96);
+      backdrop-filter: blur(12px);
+      padding: 28px var(--px);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .ov-modal.open { display: flex; }
+    .ov-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .ov-card {
+      text-align: left;
+      padding: 15px;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(169, 195, 214, 0.2);
+      color: #fff;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ov-card.is-cur { border-color: var(--cyan); background: rgba(8, 126, 139, 0.22); }
+    .ov-card span { font-family: var(--mono); font-size: 10px; color: var(--cyan); }
+    .ov-card strong { font-size: 13.5px; }
+
+    /* ==========================================================================
+       Responsive & 16:9 PDF Print Export
+       ========================================================================== */
+    @media (max-width: 960px) {
+      html, body { overflow: auto; height: auto; }
+      .deck { height: auto; overflow: visible; }
+      .slide { position: relative; opacity: 1; visibility: visible; pointer-events: auto; transform: none; min-height: 100dvh; padding: 72px 20px 64px; }
+      .prob-stats, .why-hero, .sol-grid, .score-pair, .proto-grid, .steps-3, .local-trio, .mkt-grid, .tiers, .cost-top, .be-panel, .be-sliders, .road-grid, .team-3, .ask-grid, .ask-4, .clock-bar, .ov-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-strip { grid-template-columns: repeat(3, 1fr); }
+      .be-outs { grid-template-columns: repeat(2, 1fr); }
+      .clock-state { text-align: left; }
+      .brand-tag, .progress-wrap { display: none; }
+    }
+
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { width: 13.333in; height: auto; overflow: visible; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .hud-top, .hud-bot, .ov-modal { display: none !important; }
+      .deck { width: 13.333in; height: auto; overflow: visible; }
+      .slide {
+        position: relative !important;
+        width: 13.333in !important;
+        height: 7.5in !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+        padding: 0.5in 0.65in !important;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="hud-dark">
+
+  <!-- Reusable OnGuard Shield + Eye Mark -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="og-logo" viewBox="0 0 40 40">
+        <path d="M20 3.5L6.5 9.2v10.1c0 8.5 5.8 15.2 13.5 17.5 7.7-2.3 13.5-9 13.5-17.5V9.2L20 3.5z" fill="#102C43" stroke="#6FD0DA" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M11.8 20c2.2-3.7 5.1-5.6 8.2-5.6s6 1.9 8.2 5.6c-2.2 3.7-5.1 5.6-8.2 5.6s-6-1.9-8.2-5.6z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linejoin="round"/>
+        <circle cx="20" cy="20" r="2.7" fill="#6FD0DA"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Minimal Persistent Header -->
+  <header class="hud-top">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#og-logo"/></svg>
+      <span>OnGuard</span>
+      <span class="brand-tag">EDI-ETHIOPIA PITCH</span>
+    </div>
+    <div class="hud-right">
+      <div class="timer-pill" id="timerPill">
+        <span class="timer-dot" id="timerDot"></span>
+        <span id="timerDisplay">05:00</span>
+        <button type="button" id="timerToggle">Start</button>
+        <button type="button" id="timerReset" title="Reset 5:00">↺</button>
+      </div>
+      <button type="button" class="hud-btn" id="btnGrid" title="Overview Grid (G)">Grid</button>
+      <button type="button" class="hud-btn" id="btnPdf" title="Print / PDF (P)">PDF</button>
+      <button type="button" class="hud-btn" id="btnFull" title="Fullscreen (F)">Full</button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 01 · COVER -->
+    <section class="slide s-dark active" data-title="Title — OnGuard">
+      <div class="inner cover-center">
+        <span class="cover-badge"><span class="live-dot"></span>Prototype Stage · Pitch to EDI-Ethiopia</span>
+        <div class="cover-logo-row">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#og-logo"/></svg>
+          <h1 class="h-hero">On<span class="hl">Guard</span></h1>
+        </div>
+        <p class="cover-sub">Locally Operated Security-as-a-Service for Ethiopia’s Digital Economy</p>
+        <div class="cover-tagline">Your business. Our watch.</div>
+        <div class="cover-links">
+          <a class="link-chip" href="https://onguard-gold.vercel.app/" target="_blank" rel="noopener"><span class="live-dot"></span>onguard-gold.vercel.app ↗</a>
+          <a class="link-chip" href="https://onguard-platform.vercel.app/" target="_blank" rel="noopener"><span class="live-dot"></span>onguard-platform.vercel.app ↗</a>
+        </div>
+        <div class="cover-foot">6-Member Technical &amp; Cybersecurity Team · Addis Ababa, Ethiopia</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02 · THE PROBLEM -->
+    <section class="slide s-light" data-title="01 / The Problem">
+      <div class="inner">
+        <div class="eyebrow">01 / The Problem</div>
+        <div class="head-row">
+          <h2 class="h-slide">Ethiopia Went Digital Fast. <span class="hl">Security Didn’t.</span></h2>
+        </div>
+
+        <div class="prob-stats">
+          <div class="card-l">
+            <div class="stat-num is-teal">27,773</div>
+            <div class="stat-title">Cyberattacks in Just 6 Months</div>
+            <p class="stat-desc">Recorded by INSA in H1 FY 2025/26 (99.03% neutralized; 50,000+ annual trajectory targeting local systems).</p>
+            <div class="stat-src">SOURCE: INSA H1 FY 2025/26 REPORT</div>
+          </div>
+          <div class="card-l">
+            <div class="stat-num">139.5M</div>
+            <div class="stat-title">Mobile Money Accounts</div>
+            <p class="stat-desc">With ETB 1.26 trillion flowing across EthSwitch in FY 2025/26 — creating a high-value attack surface.</p>
+            <div class="stat-src">SOURCE: NBE / ETHSWITCH FY 2025/26</div>
+          </div>
+          <div class="card-l">
+            <div class="stat-num is-crit">ETB 1.5–2M</div>
+            <div class="stat-title">Non-Compliance Penalties</div>
+            <p class="stat-desc">Administrative fines under Proc. No. 1426/2026 (e.g., missed 48-hour CERT incident reporting).</p>
+            <div class="stat-src">PROCLAMATION NO. 1426/2026</div>
+          </div>
+        </div>
+
+        <div class="clock-bar">
+          <div class="clock-time" id="clockVal">02:00</div>
+          <input type="range" min="0" max="23" value="2" id="clockSlider" class="clock-slider" aria-label="Move through the day" />
+          <div class="clock-state">
+            <strong id="clockState">Office closed · Nobody at the desk</strong>
+            <span id="clockSub">OnGuard monitoring continues running 24/7</span>
+          </div>
+        </div>
+
+        <div class="punch-strip">
+          Growing businesses can’t afford a full-time in-house SOC — yet <strong>one breach, outage, or payment-spoofing scam breaks trust overnight.</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03 · WHY NOW -->
+    <section class="slide s-dark" data-title="02 / Why Now">
+      <div class="inner">
+        <div class="eyebrow">02 / Why Now?</div>
+        <h2 class="h-slide" style="margin-bottom:20px;">Compliance + Threat Surge = <span class="hl">Mandatory Spend</span></h2>
+
+        <div class="why-hero">
+          <div class="deadline-card">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--cyan);letter-spacing:0.1em;">PROCLAMATION NO. 1426/2026</div>
+              <div class="deadline-num" id="daysCount">—</div>
+              <div style="font-size:19px;font-weight:700;color:#fff;margin-top:6px;">days until full enforcement</div>
+              <div class="mono" style="font-size:12px;color:#B9D4E6;margin-top:4px;">July 21, 2027 · 12-Month Grace Window</div>
+            </div>
+            <div style="font-size:13px;color:#DCEAF4;line-height:1.5;border-top:1px solid rgba(111,208,218,0.28);padding-top:14px;margin-top:18px;">
+              Mandates SOC monitoring, cyber audits, <strong>48-hour National CERT reporting</strong>, and <strong>INSA licensing</strong> for service providers across 12 critical sectors.
+            </div>
+          </div>
+
+          <div class="why-stack">
+            <div class="card-d why-row">
+              <div class="why-k">DATA PROTECTION · PDPP NO. 1321/2024</div>
+              <div class="why-t">72-Hour Breach Notice &amp; Data Residency</div>
+              <div class="why-d">ECA enforces local storage of personal data and penalties up to 4% of annual turnover for severe non-compliance or concealed breaches.</div>
+            </div>
+            <div class="card-d why-row is-b">
+              <div class="why-k">ECONOMIC SHIFT · NBE NDPS 2.0</div>
+              <div class="why-t">Digital Payment Boom Raises Fraud Exposure</div>
+              <div class="why-d">NBE’s 2026–2030 strategy flags rising phishing, account takeover, and cyber fraud as the primary trust barrier to instant payments.</div>
+            </div>
+            <div class="card-d why-row is-c">
+              <div class="why-k">TALENT &amp; FX REALITY</div>
+              <div class="why-t">Scarce Local Engineers &amp; USD Tool Costs</div>
+              <div class="why-d">Global tools (UpGuard, Detectify, CrowdStrike) bill $70–$1,667+/mo in USD — pricing out SMEs, hotels, clinics, and emerging fintechs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04 · THE SOLUTION + AUTHENTIC LIVE SIMULATOR -->
+    <section class="slide s-light" data-title="03 / Solution & Live Preview">
+      <div class="inner">
+        <div class="eyebrow">03 / The Solution</div>
+        <div class="head-row">
+          <h2 class="h-slide">24/7 Local Cyber Defense. <span class="hl">Zero In-House Overhead.</span></h2>
+          <span class="pill pill-teal-l">Matches Live Platform Prototype</span>
+        </div>
+
+        <div class="sol-grid">
+          <div class="sol-list">
+            <div class="sol-item">
+              <div class="sol-ico">01</div>
+              <div>
+                <h3>Continuous External Monitoring</h3>
+                <p>Availability, TLS/certificates, HTTP headers, port exposure &amp; DNS/SPF/DMARC at 5m–1h intervals.</p>
+              </div>
+            </div>
+            <div class="sol-item">
+              <div class="sol-ico">02</div>
+              <div>
+                <h3>0–100 Posture &amp; Vulnerability Scoring</h3>
+                <p>Clear deductions (vulns, unacknowledged alerts, asset health) ranked Critical → Info with fix steps.</p>
+              </div>
+            </div>
+            <div class="sol-item">
+              <div class="sol-ico">03</div>
+              <div>
+                <h3>Multi-Channel Alerts (Email · Telegram · SMS)</h3>
+                <p>Real-time alerts on channels Ethiopian teams check, paired with plain-language remediation.</p>
+              </div>
+            </div>
+            <div class="sol-item">
+              <div class="sol-ico">04</div>
+              <div>
+                <h3>Reports &amp; 5-Stage Incident Response</h3>
+                <p>Monthly executive reports + separate internal analyst notes vs. customer updates for audit readiness.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="console-mock">
+            <div class="console-head">
+              <span class="mono" style="font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:8px;">
+                <span class="live-dot"></span>ONGUARD /app · ABYSSINIA GRAND HOTEL (DEMO)
+              </span>
+              <button type="button" class="btn-primary" id="simBtn" style="height:28px;font-size:11px;padding:0 11px;">Simulate Alert</button>
+            </div>
+            <div class="console-body">
+              <div class="score-pair">
+                <div class="mini-card">
+                  <div class="donut-wrap">
+                    <div class="donut" id="simDonut">
+                      <div class="donut-in"><strong id="simScore">87</strong><small id="simLabel">Good</small></div>
+                    </div>
+                    <div>
+                      <div style="font-weight:800;font-size:12.5px;color:var(--navy);">Security Posture</div>
+                      <div class="deducts">
+                        <b>−10.5</b> open vulnerabilities<br />
+                        <b>−0.5</b> unacknowledged alerts<br />
+                        <b>−2.0</b> asset health
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mini-card">
+                  <div class="mono" style="font-size:9.8px;color:var(--info);text-transform:uppercase;margin-bottom:6px;">Threat Alerts · /app/alerts</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;">
+                    <div><strong class="mono" style="font-size:17px;color:var(--crit);" id="cntNew">1</strong><br /><span style="color:var(--muted);">New</span></div>
+                    <div><strong class="mono" style="font-size:17px;color:var(--teal);">2</strong><br /><span style="color:var(--muted);">Acknowledged</span></div>
+                    <div><strong class="mono" style="font-size:17px;color:var(--navy);">3</strong><br /><span style="color:var(--muted);">Active</span></div>
+                    <div><strong class="mono" style="font-size:17px;color:var(--ok);">1</strong><br /><span style="color:var(--muted);">Closed</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="feed" id="simFeed">
+                <div class="alert-row" style="border-left-color:var(--high);">
+                  <div>
+                    <strong>Unusual login activity</strong>
+                    <small>booking.abyssinia-grand.example · Email + Telegram</small>
+                  </div>
+                  <span class="pill pill-high">High</span>
+                </div>
+                <div class="alert-row" style="border-left-color:var(--crit);">
+                  <div>
+                    <strong>Unexpected service exposure (/admin)</strong>
+                    <small>www.abyssinia-grand.example · Remediation ready</small>
+                  </div>
+                  <span class="pill pill-crit">Critical</span>
+                </div>
+                <div class="alert-row" style="border-left-color:var(--med);">
+                  <div>
+                    <strong>Repeated failed authentication attempts</strong>
+                    <small>mail.abyssinia-grand.example · Monitoring</small>
+                  </div>
+                  <span class="pill pill-med">Medium</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05 · SIDE-BY-SIDE LIVE PROTOTYPES -->
+    <section class="slide s-dark" data-title="04 / Live Prototypes">
+      <div class="inner">
+        <div class="eyebrow">04 / What Is Live Today</div>
+        <h2 class="h-slide" style="margin-bottom:18px;">Two Working Web Apps. <span class="hl">Honest Prototype State.</span></h2>
+
+        <div class="proto-grid">
+          <div class="card-d proto-card">
+            <span class="pill pill-teal-d">Marketing &amp; Lead Capture</span>
+            <h3>Company Web App</h3>
+            <a class="proto-url" href="https://onguard-gold.vercel.app/" target="_blank" rel="noopener">onguard-gold.vercel.app ↗</a>
+            <ul class="proto-items">
+              <li>Interactive <strong>24-hour clock slider</strong> (00:00–23:00) contrasting office hours vs. continuous monitoring.</li>
+              <li><strong>6 core managed services</strong> + 6 Ethiopian industry solution blocks + 4-step onboarding.</li>
+              <li>Pricing buttons scroll to quote form and <strong>pre-select the chosen plan</strong> (demo form, no storage yet).</li>
+              <li>Draft <code>/privacy</code>, <code>/terms</code>, and <code>/login</code> placeholder noting portal is pre-launch.</li>
+            </ul>
+          </div>
+
+          <div class="card-d proto-card" style="border-color:rgba(111,208,218,0.42);">
+            <span class="pill pill-teal-d">Dual-Sided Demo SaaS</span>
+            <h3>Proposed Platform Prototype</h3>
+            <a class="proto-url" href="https://onguard-platform.vercel.app/" target="_blank" rel="noopener">onguard-platform.vercel.app ↗</a>
+            <ul class="proto-items">
+              <li><strong>8 Analyst Ops views (<code>/admin/*</code>)</strong>: global 14-day activity, posture sorted weakest-first, verification queue, 80-event stream.</li>
+              <li><strong>10 Customer views (<code>/app/*</code>)</strong>: 0–100 donut gauge, assets, uptime bars, check toggles, vulns, alerts, monthly PDFs.</li>
+              <li>5-stage IR lifecycle separating <strong>internal analyst notes vs. customer updates</strong>.</li>
+              <li>Browser-local simulated data with <strong>Reset demo data</strong> (no live scanning backend yet).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kbox"><strong>5</strong><span>Demo Orgs</span></div>
+          <div class="kbox"><strong>20 / 22</strong><span>Monitored Assets</span></div>
+          <div class="kbox"><strong>11</strong><span>Active Alerts</span></div>
+          <div class="kbox"><strong>4</strong><span>Critical Findings</span></div>
+          <div class="kbox"><strong>6</strong><span>Open Incidents</span></div>
+          <div class="kbox"><strong>70%</strong><span>Monitoring Health</span></div>
+        </div>
+
+        <div class="tech-note">
+          Pre-launch fix queued: configure Vercel SPA fallback rewrites so direct refreshes on deep routes (<code>/privacy</code>, <code>/terms</code>, <code>/app/alerts</code>) never return 404.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06 · HOW IT WORKS + CHECKS -->
+    <section class="slide s-light" data-title="05 / How It Works">
+      <div class="inner">
+        <div class="eyebrow">05 / How It Works &amp; Local Advantage</div>
+        <h2 class="h-slide" style="margin-bottom:18px;">Built &amp; Hosted Locally for <span class="hl">Ethiopian Reality</span></h2>
+
+        <div class="steps-3">
+          <div class="card-l">
+            <div class="step-num">STEP 01</div>
+            <h3 class="step-t">Register &amp; Authorize</h3>
+            <p class="step-d">Add websites, APIs, and mail servers in minutes. Analyst verifies ownership before switching <em>Pending → Monitored</em>.</p>
+          </div>
+          <div class="card-l">
+            <div class="step-num">STEP 02</div>
+            <h3 class="step-t">Monitor &amp; Score 24/7</h3>
+            <p class="step-d">Automated read-only external probes score risk and flag exposures, weak headers, or missing email protections.</p>
+          </div>
+          <div class="card-l">
+            <div class="step-num">STEP 03</div>
+            <h3 class="step-t">Alert &amp; Respond</h3>
+            <p class="step-d">Instant Email, Telegram, or SMS alerts with plain-language fixes and monthly compliance-ready executive reports.</p>
+          </div>
+        </div>
+
+        <div class="cfg-panel">
+          <div>
+            <div class="mono" style="font-size:10px;color:var(--teal);font-weight:700;margin-bottom:6px;">PLATFORM CHECKS (CLICK TO TOGGLE)</div>
+            <div class="chk-row" id="checkToggles">
+              <button type="button" class="chk-pill on">Availability</button>
+              <button type="button" class="chk-pill on">TLS / Certificates</button>
+              <button type="button" class="chk-pill on">HTTP Headers</button>
+              <button type="button" class="chk-pill on">Port Exposure</button>
+              <button type="button" class="chk-pill on">DNS / SPF / DMARC</button>
+            </div>
+          </div>
+          <div>
+            <div class="mono" style="font-size:10px;color:var(--info);font-weight:700;margin-bottom:6px;">SCAN INTERVAL</div>
+            <div class="seg" id="intervalSeg">
+              <button type="button" class="active">5m</button>
+              <button type="button">15m</button>
+              <button type="button">30m</button>
+              <button type="button">1h</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="local-trio">
+          <div class="local-box"><strong>Local Hosting</strong><span>PDPP data residency &amp; low Addis latency</span></div>
+          <div class="local-box"><strong>ETB Billing</strong><span>Telebirr, Chapa &amp; bank transfer — zero FX barrier</span></div>
+          <div class="local-box"><strong>INSA-Aligned Reporting</strong><span>Timestamped 48h CERT / 72h ECA evidence</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07 · TARGET MARKET -->
+    <section class="slide s-dark" data-title="06 / Target Market">
+      <div class="inner">
+        <div class="eyebrow">06 / Target Market</div>
+        <h2 class="h-slide" style="margin-bottom:20px;">Start Where Downtime <span class="hl">Costs Money Immediately</span></h2>
+
+        <div class="mkt-grid">
+          <div class="card-d mkt-card is-p1">
+            <span class="pill pill-teal-d">PHASE 1 · BEACHHEAD</span>
+            <h3>Digital-First &amp; High-Exposure</h3>
+            <ul class="mkt-ul">
+              <li>E-Commerce &amp; Delivery Platforms</li>
+              <li>Hotels &amp; Hospitality Booking Portals</li>
+              <li>Local SaaS, Agencies &amp; Marketplaces</li>
+              <li>Emerging Fintechs <small style="color:#9FE5EC;">(readiness tier; licensed audits post-INSA)</small></li>
+            </ul>
+            <p class="mkt-why"><strong>Why first:</strong> Immediate revenue loss from outages or fake payment emails, fast owner decisions, and clear upgrade path into compliance.</p>
+          </div>
+
+          <div class="card-d mkt-card">
+            <span class="pill" style="background:rgba(46,158,116,0.16);color:#7EE2B8;border:1px solid rgba(46,158,116,0.35);">PHASE 2 · EXPANSION</span>
+            <h3>Broader Ethiopian Institutions</h3>
+            <ul class="mkt-ul">
+              <li>Private Hospitals &amp; Diagnostic Clinics</li>
+              <li>Universities &amp; Educational Institutions</li>
+              <li>Mid-Size Private Companies &amp; Corporations</li>
+              <li>INSA-Licensed Regulated Finance Tiers</li>
+            </ul>
+            <p class="mkt-why"><strong>Why next:</strong> Sensitive-data sectors directly covered by Proclamation No. 1426/2026 &amp; PDPP No. 1321/2024 once our INSA license and case studies are in place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08 · PRICING TIERS (EXACT LIVE-APP TIERS) -->
+    <section class="slide s-light" data-title="07 / Pricing Tiers">
+      <div class="inner">
+        <div class="eyebrow">07 / Pricing Model</div>
+        <div class="head-row">
+          <h2 class="h-slide">Predictable <span class="hl">ETB Subscriptions</span></h2>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="pill pill-med">Proposed · Live sites quote-based</span>
+            <div class="seg" role="group" aria-label="Billing cycle">
+              <button type="button" class="active" data-bill="monthly">Monthly</button>
+              <button type="button" data-bill="annual">Annual (2 Mo Free)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tiers">
+          <div class="tier">
+            <div>
+              <div class="tier-top"><span class="tier-name">Essential</span><span class="pill pill-info">Starter</span></div>
+              <div class="tier-price">ETB <span data-mo="15000">15,000</span> <small>/ mo</small></div>
+              <div class="tier-cap">Up to 3 monitored assets · Email</div>
+              <ul class="tier-list">
+                <li>Core website &amp; server monitoring</li>
+                <li>TLS, HTTP headers &amp; DNS/DMARC</li>
+                <li>Vulnerability tracking</li>
+                <li>Periodic summary report (PDF)</li>
+              </ul>
+            </div>
+            <div class="tier-foot">Small businesses starting out · Renews monthly</div>
+          </div>
+
+          <div class="tier is-pro">
+            <div>
+              <div class="tier-top"><span class="tier-name">Professional</span><span class="pill pill-teal-d">Core Target</span></div>
+              <div class="tier-price">ETB <span data-mo="45000">45,000</span> <small>/ mo</small></div>
+              <div class="tier-cap">Up to 10 monitored assets · Email + Telegram</div>
+              <ul class="tier-list">
+                <li>Everything in Essential + broader coverage</li>
+                <li>Threat detection &amp; real-time alerting</li>
+                <li>Detailed prioritized monthly reports</li>
+                <li>Incident response assistance (business hrs)</li>
+              </ul>
+            </div>
+            <div class="tier-foot">Growing businesses · Current hotel demo plan</div>
+          </div>
+
+          <div class="tier">
+            <div>
+              <div class="tier-top"><span class="tier-name">Enterprise</span><span class="pill pill-info">Custom</span></div>
+              <div class="tier-price">ETB <span data-mo="120000">120,000</span>+ <small>/ mo</small></div>
+              <div class="tier-cap">Custom assets · Email + Telegram + SMS</div>
+              <ul class="tier-list">
+                <li>Everything in Professional + SMS escalation</li>
+                <li>Tailored security assessments</li>
+                <li>Dedicated support contact &amp; SLA retainer</li>
+                <li>48h CERT / 72h ECA compliance pack</li>
+              </ul>
+            </div>
+            <div class="tier-foot">Larger orgs &amp; regulated sectors · Custom quote</div>
+          </div>
+        </div>
+
+        <div class="price-meta">
+          <span>• Recurring ETB MRR · Zero USD card friction</span>
+          <span>• Payment rails: Telebirr · Chapa · Bank Transfer · Annual Invoice</span>
+          <span>• Annual pre-pay: 2 months free (~16.7% savings)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09 · PRICE & COST BREAKDOWNS + BREAK-EVEN CALCULATOR -->
+    <section class="slide s-light" data-title="08 / Cost Breakdown">
+      <div class="inner">
+        <div class="eyebrow">08 / Price &amp; Cost Breakdown</div>
+        <div class="head-row" style="margin-bottom:12px;">
+          <h2 class="h-slide" style="font-size:clamp(1.6rem,2.5vw,2.25rem);">Unit Economics &amp; <span class="hl">Monthly Cost Structure</span></h2>
+          <span class="pill pill-med">Illustrative Pilot Budget · ETB</span>
+        </div>
+
+        <div class="cost-top">
+          <!-- Fixed Base Monthly Cost -->
+          <div class="card-l" style="padding:15px 18px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <strong style="font-size:13.5px;color:var(--navy);">Lean Fixed Monthly Operating Cost</strong>
+              <span class="mono" style="font-size:13px;font-weight:700;color:var(--teal);">ETB 365,000 / mo</span>
+            </div>
+            <div class="cost-bar" aria-label="Fixed cost share">
+              <i style="width:65.8%;background:#102C43;" title="Team 66%"></i>
+              <i style="width:12.3%;background:#087E8B;" title="INSA/Legal 12%"></i>
+              <i style="width:11.0%;background:#2E9E74;" title="Local Hosting 11%"></i>
+              <i style="width:6.8%;background:#6FD0DA;" title="Sales/Pilots 7%"></i>
+              <i style="width:4.1%;background:#9A6A0C;" title="Power/Buffer 4%"></i>
+            </div>
+            <table class="c-table">
+              <thead><tr><th>Cost Category</th><th class="num">ETB / mo</th><th class="num">Share</th></tr></thead>
+              <tbody>
+                <tr><td><span class="swatch" style="background:#102C43"></span>6-Person Core Team Stipends (lean phase)</td><td class="num">240,000</td><td class="num">66%</td></tr>
+                <tr><td><span class="swatch" style="background:#087E8B"></span>INSA Licensing, Legal &amp; Audit Reserve</td><td class="num">45,000</td><td class="num">12%</td></tr>
+                <tr><td><span class="swatch" style="background:#2E9E74"></span>Base Local Cloud / VPS &amp; Monitoring Nodes</td><td class="num">40,000</td><td class="num">11%</td></tr>
+                <tr><td><span class="swatch" style="background:#6FD0DA"></span>Pilot Sales, Outreach &amp; Brand</td><td class="num">25,000</td><td class="num">7%</td></tr>
+                <tr><td><span class="swatch" style="background:#9A6A0C"></span>Power / Internet Redundancy &amp; Buffer</td><td class="num">15,000</td><td class="num">4%</td></tr>
+                <tr><td>Total Fixed Base (excl. variable client cost)</td><td class="num">365,000</td><td class="num">100%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Per-Customer Variable Cost & Margin -->
+          <div class="card-l" style="padding:15px 18px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+              <strong style="font-size:13.5px;color:var(--navy);">Direct Delivery Cost / Client</strong>
+              <span class="pill pill-ok">81–84% Margin</span>
+            </div>
+            <table class="c-table">
+              <thead><tr><th>Line Item (ETB / mo)</th><th class="num">Ess.</th><th class="num">Pro</th><th class="num">Ent.</th></tr></thead>
+              <tbody>
+                <tr><td>Compute &amp; scan probes</td><td class="num">700</td><td class="num">1,800</td><td class="num">5,500</td></tr>
+                <tr><td>Alerts (Email / TG / SMS)</td><td class="num">300</td><td class="num">900</td><td class="num">3,000</td></tr>
+                <tr><td>Incremental triage / support</td><td class="num">1,200</td><td class="num">3,200</td><td class="num">10,000</td></tr>
+                <tr><td>Payment / gateway (~3%)</td><td class="num">600</td><td class="num">1,300</td><td class="num">3,500</td></tr>
+                <tr><td><strong>Variable Cost</strong></td><td class="num"><strong>2,800</strong></td><td class="num"><strong>7,200</strong></td><td class="num"><strong>22,000</strong></td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:10px;padding-top:9px;border-top:1px solid var(--border-soft);display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink);">
+              <span>Contribution / client:</span>
+              <span style="color:var(--low);font-weight:700;">12.2K · 37.8K · 98K ETB</span>
+            </div>
+            <div style="margin-top:5px;font-size:11px;color:var(--muted);">*6-month pre-revenue runway ≈ <strong>ETB 2.5M</strong> (6 × fixed + pilot infra).</div>
+          </div>
+        </div>
+
+        <!-- Interactive Client-Mix Break-Even Calculator -->
+        <div class="be-panel">
+          <div class="be-sliders">
+            <div class="be-s">
+              <label for="slEss"><span>Essential (15K)</span><strong id="vEss">6</strong></label>
+              <input type="range" id="slEss" min="0" max="25" value="6" />
+            </div>
+            <div class="be-s">
+              <label for="slPro"><span>Professional (45K)</span><strong id="vPro">7</strong></label>
+              <input type="range" id="slPro" min="0" max="25" value="7" />
+            </div>
+            <div class="be-s">
+              <label for="slEnt"><span>Enterprise (120K)</span><strong id="vEnt">1</strong></label>
+              <input type="range" id="slEnt" min="0" max="8" value="1" />
+            </div>
+          </div>
+
+          <div class="be-outs">
+            <div><div class="be-out-k">MRR</div><div class="be-out-v cyan" id="outMrr">525,000</div></div>
+            <div><div class="be-out-k">Gross Margin</div><div class="be-out-v" id="outGm">83%</div></div>
+            <div><div class="be-out-k">Var. Cost</div><div class="be-out-v" id="outVar">89,200</div></div>
+            <div><div class="be-out-k">Net vs 365K</div><div class="be-out-v ok" id="outNet">+70,800</div></div>
+          </div>
+        </div>
+
+        <div class="cost-note">
+          Planning assumptions in ETB (excludes taxes/VAT &amp; full post-seed market salaries). Validate hosting quotes, SMS tariffs, INSA fees &amp; client WTP during Days 1–30.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 · TRACTION & ROADMAP -->
+    <section class="slide s-dark" data-title="09 / Traction & Roadmap">
+      <div class="inner">
+        <div class="eyebrow">09 / Traction &amp; 90-Day Roadmap</div>
+        <h2 class="h-slide" style="margin-bottom:20px;">Prototype Built. Next 90 Days: <span class="hl">Validation &amp; Licensing.</span></h2>
+
+        <div class="road-grid">
+          <div class="card-d road-card is-done">
+            <div>
+              <div class="road-k">✓ DONE TODAY</div>
+              <h3 class="road-t">Prototypes Live</h3>
+              <p class="road-d">2 working web prototypes (<code>onguard-gold</code> + dual-portal <code>onguard-platform</code>) and a 6-member technical &amp; security team assembled.</p>
+            </div>
+            <div class="road-bar"><i style="width:100%;"></i></div>
+          </div>
+
+          <div class="card-d road-card is-now">
+            <div>
+              <div class="road-k">DAYS 1–30</div>
+              <h3 class="road-t">Customer Discovery</h3>
+              <p class="road-d">20+ CTO/owner interviews + 3–5 free pilot audits to validate ETB 15K/45K pricing. Fix SPA 404 rewrites &amp; legal pages.</p>
+            </div>
+            <div class="road-bar"><i style="width:35%;"></i></div>
+          </div>
+
+          <div class="card-d road-card">
+            <div>
+              <div class="road-k">DAYS 31–60</div>
+              <h3 class="road-t">Engine &amp; INSA Track</h3>
+              <p class="road-d">Ship real scanner backend (DNS/TLS/headers/ports/DMARC), harden local hosting, and begin INSA service-provider licensing pathway.</p>
+            </div>
+            <div class="road-bar"><i style="width:15%;"></i></div>
+          </div>
+
+          <div class="card-d road-card">
+            <div>
+              <div class="road-k">DAYS 61–90</div>
+              <h3 class="road-t">First Paying Clients</h3>
+              <p class="road-d">Convert pilot partners into our first 5 paying ETB subscribers &amp; launch automated Telegram/Email alerting + Telebirr billing.</p>
+            </div>
+            <div class="road-bar"><i style="width:8%;"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 · THE TEAM -->
+    <section class="slide s-light" data-title="10 / The Team">
+      <div class="inner">
+        <div class="eyebrow">10 / The Team</div>
+        <h2 class="h-slide" style="margin-bottom:20px;">6 Technical &amp; <span class="hl">Security Builders</span></h2>
+
+        <div class="team-3">
+          <div class="card-l">
+            <div class="mono" style="font-size:10.5px;color:var(--teal);font-weight:700;margin-bottom:6px;">ENGINEERING</div>
+            <h3 style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px;">Full-Stack Developers</h3>
+            <p style="font-size:13.2px;color:var(--muted);line-height:1.5;">Building the dual-sided monitoring platform, client portal, posture scoring, and real-time alert pipelines.</p>
+          </div>
+          <div class="card-l">
+            <div class="mono" style="font-size:10.5px;color:var(--ok);font-weight:700;margin-bottom:6px;">CYBERSECURITY</div>
+            <h3 style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px;">Offensive &amp; Defensive Security</h3>
+            <p style="font-size:13.2px;color:var(--muted);line-height:1.5;">Vulnerability assessment, detection rules, DMARC/spoofing verification, and incident response triage.</p>
+          </div>
+          <div class="card-l">
+            <div class="mono" style="font-size:10.5px;color:var(--navy);font-weight:700;margin-bottom:6px;">OPERATIONS</div>
+            <h3 style="font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px;">Infrastructure Ops</h3>
+            <p style="font-size:13.2px;color:var(--muted);line-height:1.5;">Deploying, isolating, and hardening locally hosted scanning nodes with high availability and zero-secret defaults.</p>
+          </div>
+        </div>
+
+        <p class="team-quote">“We know how systems break — and how to build affordable tools to defend them.”</p>
+
+        <div class="gap-box">
+          <span class="pill pill-teal-d">HONEST GAP</span>
+          <p style="font-size:14px;line-height:1.5;">
+            <strong style="color:#fff;">Where we need EDI-Ethiopia:</strong> B2B enterprise sales, INSA regulatory navigation (Proc. No. 1426/2026), and commercial pricing validation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 · OUR ASK TO EDI-ETHIOPIA -->
+    <section class="slide s-dark" data-title="11 / Our Ask">
+      <div class="inner">
+        <div class="eyebrow">11 / Our Ask to EDI-Ethiopia</div>
+        <h2 class="h-slide" style="margin-bottom:20px;">Turn a Working Prototype into a <span class="hl">Compliant Ethiopian Venture</span></h2>
+
+        <div class="ask-grid">
+          <div class="ask-4">
+            <div class="card-d ask-card">
+              <div class="ask-n">01</div>
+              <div><h3>Seed Funding</h3><p>6-month lean runway (≈ ETB 2.5M) for local servers, MVP build, pilot ops &amp; licensing.</p></div>
+            </div>
+            <div class="card-d ask-card">
+              <div class="ask-n">02</div>
+              <div><h3>Mentorship &amp; BDS</h3><p>Empretec-aligned business modeling, B2B pricing validation, and GTM coaching.</p></div>
+            </div>
+            <div class="card-d ask-card">
+              <div class="ask-n">03</div>
+              <div><h3>INSA Licensing</h3><p>Guidance and regulatory linkage under Proclamation No. 1426/2026.</p></div>
+            </div>
+            <div class="card-d ask-card">
+              <div class="ask-n">04</div>
+              <div><h3>Pilot Introductions</h3><p>Warm doors to hotels, clinics, e-commerce sites &amp; fintech pilot partners.</p></div>
+            </div>
+          </div>
+
+          <div class="card-d" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div class="mono" style="font-size:10.5px;color:var(--cyan);letter-spacing:0.08em;text-transform:uppercase;">Illustrative 6-Month Seed Allocation</div>
+              <div class="mono" style="font-size:clamp(1.85rem,3vw,2.5rem);font-weight:700;color:#fff;margin-top:4px;">ETB 2.5M</div>
+              <div class="ask-fund-bar">
+                <i style="width:45%;background:#6FD0DA;display:block;"></i>
+                <i style="width:20%;background:#087E8B;display:block;"></i>
+                <i style="width:20%;background:#2E9E74;display:block;"></i>
+                <i style="width:15%;background:#A9C3D6;display:block;"></i>
+              </div>
+              <div class="ask-legend">
+                <div><span><span class="swatch" style="background:#6FD0DA"></span>Core Team &amp; Real Scanner MVP</span><span class="mono">45%</span></div>
+                <div><span><span class="swatch" style="background:#087E8B"></span>Local Hosting &amp; Monitoring Nodes</span><span class="mono">20%</span></div>
+                <div><span><span class="swatch" style="background:#2E9E74"></span>INSA Licensing &amp; Compliance</span><span class="mono">20%</span></div>
+                <div><span><span class="swatch" style="background:#A9C3D6"></span>Pilots, GTM &amp; Legal Reserve</span><span class="mono">15%</span></div>
+              </div>
+            </div>
+            <div class="close-foot">
+              <strong style="color:#fff;">OnGuard · Securing Digital Ethiopia, Locally.</strong>
+              <span><a href="https://onguard-gold.vercel.app/" target="_blank" rel="noopener">onguard-gold</a> · <a href="https://onguard-platform.vercel.app/" target="_blank" rel="noopener">onguard-platform</a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Persistent Footer Controls -->
+  <footer class="hud-bot">
+    <div class="nav-group">
+      <button type="button" class="nav-btn prev" id="prevBtn">← Prev</button>
+      <button type="button" class="nav-btn next" id="nextBtn">Next →</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-track" id="progressTrack" aria-label="Slide progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="counter" id="counter">01 / 12</span>
+    </div>
+
+    <span class="mono" style="font-size:10px;opacity:0.75;">Keys: ← → · G Grid · T Timer · P PDF · F Full</span>
+  </footer>
+
+  <!-- Slide Overview Modal (G) -->
+  <aside class="ov-modal" id="ovModal" aria-hidden="true">
+    <div style="max-width:1180px;margin:0 auto;width:100%;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h2 style="color:#fff;font-size:22px;font-weight:800;">Slide Overview</h2>
+          <p class="mono" style="color:var(--muted-dark);font-size:11px;margin-top:4px;">Jump directly to any slide during Q&amp;A · Press Esc or G to close</p>
+        </div>
+        <button type="button" class="btn-primary" id="ovClose">Close</button>
+      </div>
+      <div class="ov-grid" id="ovGrid"></div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let idx = 0;
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('counter');
+      const fill = document.getElementById('progressFill');
+      const track = document.getElementById('progressTrack');
+      const ovModal = document.getElementById('ovModal');
+      const ovGrid = document.getElementById('ovGrid');
+
+      function sync() {
+        const dark = slides[idx].classList.contains('s-dark');
+        document.body.classList.toggle('hud-dark', dark);
+        document.body.classList.toggle('hud-light', !dark);
+        counter.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        fill.style.width = `${((idx + 1) / total) * 100}%`;
+        prevBtn.disabled = idx === 0;
+        nextBtn.disabled = idx === total - 1;
+      }
+
+      function go(n) {
+        const next = Math.max(0, Math.min(total - 1, n));
+        if (next === idx) return;
+        const dir = next > idx ? 'next' : 'prev';
+        slides[idx].dataset.dir = dir === 'next' ? 'prev' : 'next';
+        slides[idx].classList.remove('active');
+        slides[next].dataset.dir = dir;
+        void slides[next].offsetWidth;
+        slides[next].classList.add('active');
+        idx = next;
+        sync();
+        history.replaceState(null, '', '#slide-' + (idx + 1));
+      }
+
+      const hm = window.location.hash.match(/^#slide-(\d+)$/);
+      if (hm) {
+        const p = parseInt(hm[1], 10);
+        if (p >= 1 && p <= total) {
+          slides.forEach((s) => s.classList.remove('active'));
+          idx = p - 1;
+          slides[idx].classList.add('active');
+        }
+      }
+
+      window.addEventListener('hashchange', () => {
+        const m = window.location.hash.match(/^#slide-(\d+)$/);
+        if (m) go(parseInt(m[1], 10) - 1);
+      });
+
+      prevBtn.addEventListener('click', () => go(idx - 1));
+      nextBtn.addEventListener('click', () => go(idx + 1));
+      track.addEventListener('click', (e) => {
+        const r = track.getBoundingClientRect();
+        go(Math.min(total - 1, Math.floor(((e.clientX - r.left) / r.width) * total)));
+      });
+
+      // Overview Grid
+      function toggleGrid(force) {
+        const open = typeof force === 'boolean' ? force : !ovModal.classList.contains('open');
+        if (open) {
+          ovGrid.innerHTML = slides.map((s, i) => `
+            <button type="button" class="ov-card ${i === idx ? 'is-cur' : ''}" data-ov="${i}">
+              <span>${String(i + 1).padStart(2, '0')} / ${total}</span>
+              <strong>${s.dataset.title || 'Slide ' + (i + 1)}</strong>
+            </button>
+          `).join('');
+          ovGrid.querySelectorAll('[data-ov]').forEach((b) =>
+            b.addEventListener('click', () => { go(Number(b.dataset.ov)); toggleGrid(false); })
+          );
+        }
+        ovModal.classList.toggle('open', open);
+        ovModal.setAttribute('aria-hidden', String(!open));
+      }
+      document.getElementById('btnGrid').addEventListener('click', () => toggleGrid());
+      document.getElementById('ovClose').addEventListener('click', () => toggleGrid(false));
+      document.getElementById('btnPdf').addEventListener('click', () => window.print());
+      document.getElementById('btnFull').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      });
+
+      // 5:00 Pitch Timer
+      const timerPill = document.getElementById('timerPill');
+      const timerDot = document.getElementById('timerDot');
+      const timerDisp = document.getElementById('timerDisplay');
+      const timerToggle = document.getElementById('timerToggle');
+      const timerReset = document.getElementById('timerReset');
+      let tSec = 300, tId = null;
+
+      function renderTimer() {
+        const neg = tSec < 0, a = Math.abs(tSec);
+        timerDisp.textContent = `${neg ? '-' : ''}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+        timerDot.classList.toggle('is-warn', tSec <= 30);
+      }
+      timerToggle.addEventListener('click', () => {
+        if (tId) {
+          clearInterval(tId); tId = null;
+          timerToggle.textContent = 'Start';
+          timerDot.classList.remove('is-run');
+        } else {
+          timerToggle.textContent = 'Pause';
+          timerDot.classList.add('is-run');
+          tId = setInterval(() => { tSec -= 1; renderTimer(); }, 1000);
+        }
+      });
+      timerReset.addEventListener('click', () => {
+        clearInterval(tId); tId = null; tSec = 300;
+        timerToggle.textContent = 'Start';
+        timerDot.classList.remove('is-run', 'is-warn');
+        renderTimer();
+      });
+
+      // Slide 02: 24-Hour Clock Slider
+      const cs = document.getElementById('clockSlider');
+      const cv = document.getElementById('clockVal');
+      const cst = document.getElementById('clockState');
+      const csub = document.getElementById('clockSub');
+      function updateClock(h) {
+        cv.textContent = `${String(h).padStart(2, '0')}:00`;
+        if (h >= 8 && h < 18) {
+          cst.textContent = 'Office open · Staff busy on operations';
+          csub.textContent = 'OnGuard watches TLS, headers, ports & DMARC continuously';
+        } else {
+          cst.textContent = 'Office closed · Nobody at the desk';
+          csub.textContent = 'OnGuard monitoring continues running 24/7';
+        }
+      }
+      cs.addEventListener('input', () => updateClock(Number(cs.value)));
+      cs.addEventListener('pointerup', () => cs.blur());
+      updateClock(2);
+
+      // Slide 03: Countdown to July 21, 2027
+      const target = new Date('2027-07-21T00:00:00+03:00').getTime();
+      document.getElementById('daysCount').textContent = Math.max(0, Math.ceil((target - Date.now()) / 86400000));
+
+      // Slide 04: Authentic Platform Alert Simulator (using exact /app/alerts events)
+      const ALERTS = [
+        { title: 'Suspicious traffic pattern', sub: 'api.abyssinia-grand.example · Email + Telegram', sev: 'High', cls: 'pill-high', border: '#C2410C', score: 85, label: 'Watch', newCnt: 2 },
+        { title: 'Repeated failed authentication attempts', sub: 'mail.abyssinia-grand.example · Rate check', sev: 'Medium', cls: 'pill-med', border: '#9A6A0C', score: 86, label: 'Good', newCnt: 2 },
+        { title: 'Unexpected service exposure (/admin)', sub: 'booking.abyssinia-grand.example · Analyst queued', sev: 'Critical', cls: 'pill-crit', border: '#B4232F', score: 81, label: 'Action', newCnt: 3 },
+        { title: 'TLS certificate verified & renewed', sub: 'www.abyssinia-grand.example · Healthy check', sev: 'Healthy', cls: 'pill-ok', border: '#2E9E74', score: 90, label: 'Strong', newCnt: 1 }
+      ];
+      let simI = 0;
+      document.getElementById('simBtn').addEventListener('click', () => {
+        const a = ALERTS[simI % ALERTS.length];
+        simI++;
+        document.getElementById('simScore').textContent = a.score;
+        document.getElementById('simLabel').textContent = a.label;
+        document.getElementById('cntNew').textContent = a.newCnt;
+        document.getElementById('simDonut').style.background =
+          `conic-gradient(${a.score < 84 ? '#C2410C' : a.score >= 90 ? '#2E9E74' : '#087E8B'} 0% ${a.score}%, #E2EAF0 ${a.score}% 100%)`;
+
+        const feed = document.getElementById('simFeed');
+        const row = document.createElement('div');
+        row.className = 'alert-row';
+        row.style.borderLeftColor = a.border;
+        row.innerHTML = `<div><strong>${a.title}</strong><small>${a.sub}</small></div><span class="pill ${a.cls}">${a.sev}</span>`;
+        feed.prepend(row);
+        while (feed.children.length > 3) feed.removeChild(feed.lastChild);
+      });
+
+      // Slide 06: Interactive Check Toggles & Interval Pills
+      document.querySelectorAll('#checkToggles .chk-pill').forEach((b) =>
+        b.addEventListener('click', () => b.classList.toggle('on'))
+      );
+      const intBtns = document.querySelectorAll('#intervalSeg button');
+      intBtns.forEach((b) => b.addEventListener('click', () => {
+        intBtns.forEach((x) => x.classList.toggle('active', x === b));
+      }));
+
+      // Slide 08: Monthly vs Annual (2 Months Free = 10/12)
+      const billBtns = document.querySelectorAll('[data-bill]');
+      const moEls = document.querySelectorAll('[data-mo]');
+      billBtns.forEach((b) => b.addEventListener('click', () => {
+        const mult = b.dataset.bill === 'annual' ? (10 / 12) : 1;
+        moEls.forEach((el) => {
+          el.textContent = Math.round(Number(el.dataset.mo) * mult).toLocaleString('en-US');
+        });
+        billBtns.forEach((x) => x.classList.toggle('active', x === b));
+      }));
+
+      // Slide 09: Interactive Break-Even Calculator (Fixed = 365,000 ETB/mo)
+      const FIXED = 365000;
+      const slEss = document.getElementById('slEss');
+      const slPro = document.getElementById('slPro');
+      const slEnt = document.getElementById('slEnt');
+      function updateBE() {
+        const e = Number(slEss.value), p = Number(slPro.value), x = Number(slEnt.value);
+        document.getElementById('vEss').textContent = e;
+        document.getElementById('vPro').textContent = p;
+        document.getElementById('vEnt').textContent = x;
+        const mrr = e * 15000 + p * 45000 + x * 120000;
+        const varC = e * 2800 + p * 7200 + x * 22000;
+        const gm = mrr > 0 ? Math.round(((mrr - varC) / mrr) * 100) : 0;
+        const net = mrr - varC - FIXED;
+        document.getElementById('outMrr').textContent = mrr.toLocaleString('en-US');
+        document.getElementById('outGm').textContent = gm + '%';
+        document.getElementById('outVar').textContent = varC.toLocaleString('en-US');
+        const netEl = document.getElementById('outNet');
+        netEl.textContent = (net >= 0 ? '+' : '−') + Math.abs(net).toLocaleString('en-US');
+        netEl.className = 'be-out-v ' + (net >= 0 ? 'ok' : 'warn');
+      }
+      [slEss, slPro, slEnt].forEach((s) => {
+        s.addEventListener('input', updateBE);
+        s.addEventListener('pointerup', () => s.blur());
+      });
+      updateBE();
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { toggleGrid(false); return; }
+        if (ovModal.classList.contains('open')) {
+          if (e.key.toLowerCase() === 'g') toggleGrid(false);
+          return;
+        }
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea') return;
+        if (e.key === 'ArrowRight' || (e.key === ' ' && tag !== 'button') || e.key === 'PageDown') {
+          e.preventDefault(); go(idx + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault(); go(idx - 1);
+        } else if (e.key === 'Home') go(0);
+        else if (e.key === 'End') go(total - 1);
+        else if (e.key.toLowerCase() === 'g') toggleGrid();
+        else if (e.key.toLowerCase() === 't') timerPill.classList.toggle('is-hidden');
+        else if (e.key.toLowerCase() === 'f') document.getElementById('btnFull').click();
+        else if (e.key.toLowerCase() === 'p') window.print();
+      });
+
+      // Touch swipe
+      let tx = null;
+      document.getElementById('deck').addEventListener('touchstart', (e) => {
+        if (e.target.closest('input')) return;
+        tx = e.changedTouches[0].screenX;
+      }, { passive: true });
+      document.getElementById('deck').addEventListener('touchend', (e) => {
+        if (tx === null || window.innerWidth <= 960) { tx = null; return; }
+        const dx = e.changedTouches[0].screenX - tx;
+        if (Math.abs(dx) > 55) go(dx < 0 ? idx + 1 : idx - 1);
+        tx = null;
+      }, { passive: true });
+
+      sync();
+    })();
+  </script>
+</body>
+</html>
